@@ -1,24 +1,926 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Les Archives des Veilles — une bibliothèque en devenir.">
-<title>Les Archives des Veilles — Une ouverture prématurée</title>
-<style>
-:root{color-scheme:dark;--fond:#171119;--carte:#30222e;--or:#e8bb7e;--texte:#f5e5cb;--discret:#b59b86}*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(20px,5vw,64px);background:radial-gradient(ellipse at 50% 0%,#30222e 0%,var(--fond) 65%);color:var(--texte);font:17px/1.75 system-ui,sans-serif}main{width:min(100%,760px);text-align:center}header{color:var(--or)}.eye{width:128px;height:auto;display:block;margin:0 auto 18px}.brand{font-size:clamp(12px,2.5vw,16px);letter-spacing:.18em;text-transform:uppercase}.rule{width:72px;height:1px;background:#70533e;margin:26px auto}h1{font:normal clamp(30px,5vw,46px)/1.2 Georgia,serif;color:var(--or);margin:0 0 12px}.subtitle{color:var(--discret);font:italic 20px/1.5 Georgia,serif;margin:0}.message{margin:30px 0;padding:clamp(20px,5vw,42px);border:1px solid #70533e;border-radius:14px;background:var(--carte);text-align:left}.message p{margin:0 0 1.15em}.message p:last-child{margin:0}.emphasis{color:var(--or)}.closing{font:italic 21px/1.5 Georgia,serif;color:var(--or)}.signature{color:var(--discret);font-family:Georgia,serif}footer{font-size:13px;color:var(--discret)}@media(min-width:650px){.message p{text-align:justify;hyphens:auto}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Les Archives des Veilles : bibliothèque d’infographies issues de séances d’hypnose, illustrant les perceptions, récits et hypothèses explorés.">
+  <link rel="canonical" href="https://lesarchivesdesveilles.fr/">
+  <meta property="og:title" content="Les Archives des Veilles — Bibliothèque">
+  <meta property="og:description" content="Une bibliothèque d'explorations et d'infographies documentaires.">
+  <meta property="og:url" content="https://lesarchivesdesveilles.fr/">
+  <meta property="og:image" content="https://lesarchivesdesveilles.fr/partage.webp">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+
+  <title>Les Archives des Veilles — Bibliothèque</title>
+
+  <meta property="og:type" content="website">
+
+  <style>
+    :root {
+      --fond: #171119;
+      --carte: #30222e;
+      --or: #e8bb7e;
+      --texte: #f5e5cb;
+      --discret: #b59b86;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--fond);
+      color: var(--texte);
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+    
+    .liens-sociaux a {
+      color: var(--discret);
+      text-decoration: none;
+    }
+    
+    .liens-sociaux a:hover {
+      color: var(--or);
+      text-decoration: underline;
+    }
+    
+    footer p {
+      margin-bottom: 0;
+    }
+    
+    .bandeau-accueil {
+      width: 100%;
+      height: clamp(320px, 38vw, 450px);
+    
+      background-image:
+      linear-gradient(
+        to bottom,
+        transparent 65%,
+        #171119 100%
+      ),
+      url("bandeaux/accueil.webp");
+
+    background-position: center 35%;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+    header {
+      padding: 25px 20px 45px;
+      text-align: center;
+      border-bottom: 1px solid #70533e;
+    }
+    
+    .couverture {
+      height: 180px;
+      background: linear-gradient(135deg, #382435, #70533e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--or);
+      font-family: Georgia, serif;
+      font-size: 40px;
+    }
+    .signature {
+      color: var(--or);
+      letter-spacing: 3px;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(32px, 5vw, 48px);
+      font-weight: normal;
+      margin: 20px 0;
+    }
+
+   h3 {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: normal;
+      line-height: 1.35;
+      margin: 10px 0;
+    }
+    
+    .introduction {
+      max-width: 680px;
+      font-size: 14px;
+      margin: auto;
+      color: var(--discret);
+    }
+
+    main {
+      max-width: 1150px;
+      margin: auto;
+      padding: 25px 20px 45px;
+    }
+
+    h2 {
+      font-family: Georgia, serif;
+      color: var(--or);
+      font-weight: normal;
+    }
+
+    .zone-recherche {
+      position: relative;
+      margin: 8px 0 30px;
+    }
+
+    .recherche {
+      width: 100%;
+      padding: 15px;
+      padding-right: 52px;
+      margin: 0;
+      background: #241a25;
+      border: 1px solid #70533e;
+      border-radius: 9px;
+      color: var(--texte);
+      font-size: 16px;
+    }
+
+    /* Croix de suppression personnalisée, assortie au site */
+    .recherche::-webkit-search-cancel-button,
+    .recherche::-webkit-search-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .effacer-recherche {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--or);
+      font: 24px/1 Arial, sans-serif;
+      cursor: pointer;
+    }
+    .effacer-recherche:hover { background: #463044; }
+    .effacer-recherche:focus-visible {
+      outline: 2px solid var(--or);
+      outline-offset: 1px;
+    }
+    .effacer-recherche[hidden] { display: none; }
+
+    .galerie {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .archive {
+      background: var(--carte);
+      border: 1px solid #70533e;
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--texte);
+      transition: transform .2s, border-color .2s;
+    }
+
+    .archive[hidden] {
+      display: none;
+    }
+
+    .archive:hover {
+      transform: translateY(-5px);
+      border-color: var(--or);
+    }
+    
+    .numero {
+      color: var(--or);
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: var(--discret);
+      font-size: 12px;
+      border-top: 1px solid #70533e;
+    }
+
+    .couverture img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .contenu {
+      padding: 12px 15px;
+    }
+
+    /* Ajustements pour les téléphones */
+    @media (max-width: 600px) {
+    
+      .bandeau-accueil {
+        height: 175px;
+        background-position: center 28%;
+      }
+    
+      header {
+        padding: 18px 20px 25px;
+      }
+    
+      main {
+        padding: 12px 20px 35px;
+      }
+    
+      .introduction {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      h1 {
+        margin: 14px 0 18px;
+        line-height: 1.2;
+      }
+      
+      .titre-principal,
+      .titre-secondaire {
+        display: block;
+      }
+      
+      .titre-principal {
+        font-size: 36px;
+      }
+      
+      .titre-secondaire {
+        font-size: 23px;
+        margin-top: 5px;
+      }
+
+      
+      /* Pagination — ordinateur et mobile */
+      .pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 35px;
+      }
+      
+      .pagination button {
+        min-width: 42px;
+        min-height: 42px;
+        padding: 9px 12px;
+        background: #30222e;
+        color: var(--texte);
+        border: 1px solid #70533e;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background .2s, border-color .2s;
+      }
+      
+      .pagination button:hover:not(:disabled) {
+        background: #463044;
+        border-color: var(--or);
+      }
+      
+      .pagination button.actif {
+        background: var(--or);
+        color: var(--fond);
+        border-color: var(--or);
+        font-weight: bold;
+      }
+      
+      .pagination button:disabled {
+        opacity: .35;
+        cursor: default;
+      }
+      
+      .pagination .points {
+        padding: 0 4px;
+        color: var(--discret);
+      }
+      
+      @media (max-width: 600px) {
+        .pagination {
+          gap: 5px;
+        }
+      
+        .pagination button {
+          min-width: 38px;
+          min-height: 42px;
+          padding: 8px;
+        }
+      }
+    }
+
+    
+    /* Pagination — correction ordinateur et mobile */
+    nav.pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+      margin: 35px auto 0;
+    }
+    
+    nav.pagination button {
+      appearance: none;
+      min-width: 42px;
+      min-height: 42px;
+      padding: 9px 12px;
+      background: #30222e;
+      color: #f5e5cb;
+      border: 1px solid #70533e;
+      border-radius: 8px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    
+    nav.pagination button:hover:not(:disabled) {
+      background: #463044;
+      border-color: #e8bb7e;
+    }
+    
+    nav.pagination button.actif {
+      background: #e8bb7e;
+      color: #171119;
+      border-color: #e8bb7e;
+      font-weight: bold;
+    }
+    
+    nav.pagination button:disabled {
+      opacity: .35;
+      cursor: default;
+    }
+    
+    nav.pagination .points {
+      padding: 0 4px;
+      color: #b59b86;
+    }
+
+    /* Menu de navigation de la bibliothèque */
+    .entete-exploration {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .menu-exploration {
+      position: relative;
+      z-index: 20;
+    }
+    
+    .menu-exploration > summary {
+      list-style: none;
+      cursor: pointer;
+      color: var(--or);
+      font-size: 23px;
+      padding: 5px 0px;
+    }
+    
+    .menu-exploration > summary::-webkit-details-marker {
+      display: none;
+    }
+    
+    .menu-exploration nav {
+      position: absolute;
+      right: 0;
+      top: 100%;
+      width: 220px;
+      padding: 12px;
+      background: var(--carte);
+      border: 1px solid #70533e;
+      border-radius: 10px;
+      box-shadow: 0 8px 25px #0008;
+    }
+    
+    .menu-exploration nav a {
+      display: block;
+      padding: 9px 10px;
+      color: var(--texte);
+      text-decoration: none;
+      font-size: 14px;
+    }
+    
+    .menu-exploration nav a {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .icone-menu {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      color: var(--or);
+    }
+
+    .menu-exploration nav a:hover {
+      color: var(--or);
+      background: #493349;
+      border-radius: 5px;
+    }
+
+    
+    /* Retour discret en haut de la bibliothèque */
+    .retour-haut {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--or);
+      border-radius: 50%;
+      background: var(--carte);
+      color: var(--or);
+      font-size: 21px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px #0008;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+    }
+    .retour-bas { bottom: 74px; }
+    .retour-haut.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .retour-haut:focus-visible { outline: 2px solid var(--texte); outline-offset: 3px; }
+    .erreur-chargement { grid-column: 1 / -1; }
+    .reessayer {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 18px;
+      background: var(--carte);
+      color: var(--or);
+      border: 1px solid var(--or);
+      border-radius: 8px;
+      cursor: pointer;
+      font: inherit;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .retour-haut { transition: none; }
+    }
+    .menu-exploration .separateur-menu { border-top: 1px solid #70533e; margin: 6px 10px; }
+
+    .menu-exploration nav {
+      max-height: var(--menu-espace, 70vh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      max-width: calc(100vw - 40px);
+    }
+    .menu-exploration.vers-haut nav { top: auto; bottom: 100%; }
+  </style>
 </head>
-<body><main>
-<header><svg class="eye" viewBox="0 0 160 76" fill="none" aria-hidden="true"><path d="M5 38Q80 -28 155 38Q80 104 5 38Z" stroke="currentColor" stroke-width="1.5"/><circle cx="80" cy="38" r="24" stroke="currentColor" stroke-width="1.5"/><circle cx="80" cy="38" r="11" fill="currentColor"/><circle cx="80" cy="38" r="19" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 3"/></svg><div class="brand">Les Archives des Veilles</div></header>
-<div class="rule"></div><h1>Une ouverture prématurée…</h1><p class="subtitle">Une bibliothèque en devenir</p>
-<section class="message" aria-label="Message de l’autrice">
-<p>Cette bibliothèque est actuellement en cours de construction et n’a pas encore fait l’objet d’une inauguration officielle.</p>
-<p>Son adresse a été diffusée sans mon accord, alors que je souhaitais encore préserver cet espace de création.</p>
-<p>Les bonnes intentions, lorsqu’elles s’affranchissent du consentement de l’autre, peuvent parfois produire des effets contraires à ceux recherchés.</p>
-<p>Soutenir quelqu’un, c’est aussi respecter son rythme, ses choix, ses limites et sa liberté de décider.</p>
-<p class="emphasis">Cette bibliothèque ouvrira donc ses portes lorsque j’aurai choisi de les ouvrir.</p>
-<p>Merci de respecter ce temps de création.</p>
-</section><p class="closing">La souveraineté commence aussi dans les petites choses du quotidien.</p><p class="signature">Dany</p><div class="rule"></div><footer>Les Archives des Veilles · Site en cours de construction</footer>
-</main></body></html>
+
+<body>
+  
+    <div class="bandeau-accueil" role="img"
+       aria-label="Œil doré entouré d'archives anciennes"></div>
+  
+    <header>
+    <div class="signature">✦ LES ARCHIVES DES VEILLES ✦</div>
+    <h1>
+      <span class="titre-principal">Bibliothèque</span>
+      <span class="titre-secondaire">des explorations</span>
+    </h1>
+    <p class="introduction">
+      Infographies issues de séances d'hypnose,<br>
+      illustrant les perceptions, récits et hypothèses explorés.
+    </p>
+  
+  </header>
+
+  <main>
+    
+    <div class="entete-exploration">
+      <h2>Explorer les archives</h2>
+  
+      <details class="menu-exploration">
+        <summary aria-label="Ouvrir le menu de navigation"
+                 title="Navigation">☰</summary>
+  
+        <nav aria-label="Explorer la bibliothèque">
+          <a href="index.html"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Accueil des Archives</span></a>
+          <a href="explorer.html"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Index des titres</span></a>
+          <a href="explorer.html?vue=themes"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Par thématique</span></a>
+          <a href="surprise.html"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg><span>Archive surprise</span></a>
+          <div class="separateur-menu" aria-hidden="true"></div>
+          <a href="cles-exploration.html"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 9-9 1 1-3 3 2 2-2 2-2-2-3 3"/></svg><span>Clés d’exploration</span></a>
+          <a href="qui-je-suis.html"><svg class="icone-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>Qui je suis</span></a>
+        </nav>
+      </details>
+    </div>
+
+    <div class="zone-recherche">
+      <input
+        class="recherche"
+        id="recherche"
+        type="search"
+        placeholder="Rechercher : titre, n° ou source…"
+        aria-label="Rechercher une archive"
+      >
+      <button class="effacer-recherche" id="effacer-recherche" type="button"
+              aria-label="Effacer la recherche" title="Effacer la recherche" hidden>×</button>
+    </div>
+
+   <section class="galerie" id="galerie"></section>
+
+  <nav class="pagination" id="pagination"
+       aria-label="Navigation entre les pages d'archives">
+  </nav>
+    
+  </main>
+
+  <button class="retour-haut retour-bas" id="retour-bas" type="button" aria-label="Descendre à la pagination" title="Aller à la pagination">↓</button>
+
+  <button class="retour-haut" id="retour-haut" type="button" aria-label="Revenir en haut de la page" title="Retour en haut">↑</button>
+
+  <footer>
+    <nav class="liens-sociaux" aria-label="Réseaux sociaux">
+      <a href="https://www.facebook.com/lesarchivesdesveilles/">Facebook</a> ·
+      <a href="https://www.instagram.com/lesveillesdefio/">Instagram</a> ·
+      <a href="https://www.youtube.com/@LesArchivesdesVeilles">YouTube</a> ·
+      <a href="https://www.tiktok.com/@lesarchivesdesveilles">TikTok</a>
+    </nav>
+    <p>© 2026 Les Archives des Veilles</p>
+  </footer>
+
+  <script>   
+  const recherche = document.getElementById("recherche");
+  const effacerRecherche = document.getElementById("effacer-recherche");
+  function actualiserEffacement() {
+    effacerRecherche.hidden = recherche.value.length === 0;
+  }
+  effacerRecherche.addEventListener("click", () => {
+    recherche.value = "";
+    recherche.dispatchEvent(new Event("input", { bubbles: true }));
+    recherche.focus();
+  });
+  const galerie = document.getElementById("galerie");
+  const pagination = document.getElementById("pagination");
+  
+  const PAR_PAGE = 24;
+  
+  let archivesDisponibles = [];
+  let pageActuelle = 1;
+  const CLE_POSITION = "ladv-position-bibliotheque";
+  let restaurationEffectuee = false;
+
+  function normaliserRecherche(texte) {
+    return String(texte || "")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("fr")
+      .replace(/[^\p{L}\p{N}]+/gu, " ")
+      .trim();
+  }
+
+  function memoriserPosition() {
+    try {
+      sessionStorage.setItem(CLE_POSITION, JSON.stringify({
+        url: location.pathname + location.search,
+        y: window.scrollY
+      }));
+    } catch (erreur) { /* Sans stockage, le site reste fonctionnel. */ }
+  }
+
+  function restaurerPosition() {
+    if (restaurationEffectuee) return;
+    restaurationEffectuee = true;
+    try {
+      const sauvegarde = JSON.parse(sessionStorage.getItem(CLE_POSITION) || "null");
+      sessionStorage.removeItem(CLE_POSITION);
+      if (!sauvegarde || sauvegarde.url !== location.pathname + location.search) return;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.scrollTo({ top: sauvegarde.y, behavior: "instant" });
+      }));
+    } catch (erreur) { /* Sans stockage, le site reste fonctionnel. */ }
+  }
+  
+  const parametresInitiaux = new URLSearchParams(window.location.search);
+  
+  pageActuelle = Math.max(
+    1,
+    parseInt(parametresInitiaux.get("page"), 10) || 1
+  );
+  
+  recherche.value = parametresInitiaux.get("recherche") || "";
+  actualiserEffacement();
+  
+  function synchroniserURL(ajouterHistorique = false) {
+    const url = new URL(window.location.href);
+  
+    if (pageActuelle > 1) {
+      url.searchParams.set("page", pageActuelle);
+    } else {
+      url.searchParams.delete("page");
+    }
+  
+    if (recherche.value.trim()) {
+      url.searchParams.set("recherche", recherche.value.trim());
+    } else {
+      url.searchParams.delete("recherche");
+    }
+  
+    history[ajouterHistorique ? "pushState" : "replaceState"](
+      null, "", url
+    );
+  }
+  
+  function changerPage(page) {
+    pageActuelle = page;
+    synchroniserURL(true);
+    afficherPage();
+      
+    recherche.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+  
+  window.addEventListener("popstate", () => {
+    const params = new URLSearchParams(window.location.search);
+    pageActuelle = Math.max(1, parseInt(params.get("page"), 10) || 1);
+    recherche.value = params.get("recherche") || "";
+    actualiserEffacement();
+    afficherPage();
+  });
+  
+  async function chargerArchives() {
+    try {
+      const reponse = await fetch("index-archives.json");
+  
+      if (!reponse.ok) {
+        throw new Error("Impossible de charger index-archives.json");
+      }
+  
+      const archives = await reponse.json();
+  
+      archivesDisponibles = Object.entries(archives)
+        .sort(([a], [b]) => Number(b) - Number(a));
+  
+      afficherPage();
+      restaurerPosition();
+  
+    } catch (erreur) {
+      console.error(erreur);
+      galerie.replaceChildren();
+      pagination.replaceChildren();
+      const bloc = document.createElement("div");
+      bloc.className = "erreur-chargement";
+      const message = document.createElement("p");
+      message.textContent = "Impossible de charger les archives pour le moment.";
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "reessayer";
+      bouton.textContent = "Réessayer";
+      bouton.addEventListener("click", chargerArchives);
+      const secours = document.createElement("p");
+      const lien = document.createElement("a");
+      lien.href = "explorer.html";
+      lien.textContent = "Accéder à l’index des archives";
+      secours.appendChild(lien);
+      bloc.append(message, bouton, secours);
+      galerie.appendChild(bloc);
+    }
+  }
+  
+  function creerCarte(numero, archive) {
+    const lien = document.createElement("a");
+    lien.className = "archive";
+    lien.addEventListener("click", memoriserPosition);
+      
+    const retour = window.location.pathname + window.location.search;
+
+    lien.href =
+      `archive.html?archive=${encodeURIComponent(numero)}&retour=${encodeURIComponent(retour)}`;
+  
+    const couverture = document.createElement("div");
+    couverture.className = "couverture";
+  
+    const image = document.createElement("img");
+    image.src = archive.miniature ||
+      `miniatures/${numero}.webp`;
+    image.alt = `Couverture de l'archive ${numero}`;
+    image.loading = "lazy";
+    image.decoding = "async";
+  
+    couverture.appendChild(image);
+  
+    const contenu = document.createElement("div");
+    contenu.className = "contenu";
+  
+    const etiquette = document.createElement("span");
+    etiquette.className = "numero";
+    etiquette.textContent = `ARCHIVE n° ${numero}`;
+  
+    const titre = document.createElement("h3");
+    const titrePrincipal = archive.titre || "";
+    const sousTitre = archive.sousTitre || "";
+    
+    const sousTitreCarte = sousTitre
+      ? sousTitre.charAt(0).toLocaleLowerCase("fr") + sousTitre.slice(1)
+      : "";
+    
+    titre.textContent = [titrePrincipal, sousTitreCarte]
+      .filter(Boolean)
+      .join(" : ") || `Archive ${numero}`;
+  
+    contenu.append(etiquette, titre);
+    lien.append(couverture, contenu);
+  
+    return lien;
+  }
+  
+     function archivesFiltrees() {
+     const mots = normaliserRecherche(recherche.value).split(/\s+/).filter(Boolean);
+     if (!mots.length) return archivesDisponibles;
+
+     return archivesDisponibles.filter(([numero, archive]) => {
+       const contenu = normaliserRecherche([
+         numero,
+         archive.titre || "",
+         archive.sousTitre || "",
+         archive.source || ""
+       ].join(" "));
+
+       return mots.every(mot => contenu.includes(mot));
+     });
+   }
+
+function afficherPage() {
+    const resultats = archivesFiltrees();
+    const nombrePages = Math.ceil(resultats.length / PAR_PAGE);
+  
+    pageActuelle = Math.max(
+      1,
+      Math.min(pageActuelle, nombrePages || 1)
+    );
+  
+    const debut = (pageActuelle - 1) * PAR_PAGE;
+    const visibles = resultats.slice(debut, debut + PAR_PAGE);
+  
+    galerie.replaceChildren();
+  
+    if (visibles.length === 0) {
+      const message = document.createElement("p");
+      message.textContent = "Aucune archive trouvée.";
+      galerie.appendChild(message);
+    } else {
+      visibles.forEach(([numero, archive]) => {
+        galerie.appendChild(creerCarte(numero, archive));
+      });
+    }
+  
+    afficherPagination(nombrePages);
+    requestAnimationFrame(actualiserFleches);
+  }
+  
+  
+function afficherPagination(nombrePages) {
+  pagination.replaceChildren();
+
+  if (nombrePages <= 1) return;
+
+  function ajouterBouton(texte, page, actif = false, desactive = false, description = "") {
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.textContent = texte;
+    bouton.disabled = desactive;
+
+    if (description) {
+      bouton.setAttribute("aria-label", description);
+      bouton.title = description;
+    }
+
+    if (actif) {
+      bouton.classList.add("actif");
+      bouton.setAttribute("aria-current", "page");
+    }
+
+    bouton.addEventListener("click", () => {
+      changerPage(page);
+    });
+
+    pagination.appendChild(bouton);
+  }
+
+  function ajouterPoints() {
+    const points = document.createElement("span");
+    points.className = "points";
+    points.textContent = "…";
+    points.setAttribute("aria-hidden", "true");
+    pagination.appendChild(points);
+  }
+
+  ajouterBouton("«", 1, false, pageActuelle === 1, "Première page");
+  ajouterBouton("‹", pageActuelle - 1, false, pageActuelle === 1, "Page précédente");
+
+    // Première, dernière et pages proches de la page actuelle
+    const pages = new Set([1, nombrePages]);
+  
+    for (let p = pageActuelle - 1; p <= pageActuelle + 1; p++) {
+      if (p >= 1 && p <= nombrePages) pages.add(p);
+    }
+  
+    const pagesTriees = [...pages].sort((a, b) => a - b);
+    let precedente = 0;
+  
+    for (const page of pagesTriees) {
+      if (precedente && page - precedente === 2) {
+        ajouterBouton(String(precedente + 1), precedente + 1);
+      } else if (precedente && page - precedente > 2) {
+        ajouterPoints();
+      }
+  
+      ajouterBouton(String(page), page, page === pageActuelle);
+      precedente = page;
+    }
+  
+    ajouterBouton("›", pageActuelle + 1, false,
+      pageActuelle === nombrePages, "Page suivante");
+  
+    ajouterBouton("»", nombrePages, false,
+      pageActuelle === nombrePages, "Dernière page");
+  }
+
+  recherche.addEventListener("input", () => {
+    actualiserEffacement();
+    pageActuelle = 1;
+    afficherPage();
+    synchroniserURL();
+  });
+
+  const retourHaut = document.getElementById("retour-haut");
+  const retourBas = document.getElementById("retour-bas");
+  const mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function actualiserFleches() {
+    const basPage = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const cible = pagination.getClientRects().length && pagination.children.length
+      ? pagination
+      : galerie;
+    const positionCible = cible.getBoundingClientRect().top + window.scrollY;
+    retourHaut.classList.toggle("visible", window.scrollY > 450);
+    retourBas.classList.toggle("visible", basPage > 200 && window.scrollY < 300);
+  }
+  window.addEventListener("scroll", actualiserFleches, { passive: true });
+  window.addEventListener("resize", actualiserFleches);
+  retourHaut.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: mouvementReduit.matches ? "instant" : "smooth" });
+  });
+  retourBas.addEventListener("click", () => {
+    const cible = pagination.children.length ? pagination : galerie;
+    cible.scrollIntoView({ behavior: mouvementReduit.matches ? "instant" : "smooth", block: "end" });
+  });
+  actualiserFleches();
+
+  chargerArchives();
+
+  // Fermer le menu hamburger au clic extérieur
+  const menuExploration = document.querySelector(".menu-exploration");
+  const panneauMenu = menuExploration.querySelector("nav");
+  function positionnerMenu() {
+    if (!menuExploration.open) return;
+    const rect = menuExploration.querySelector("summary").getBoundingClientRect();
+    const hauteur = document.documentElement.clientHeight;
+    const haut = Math.max(0, rect.top - 12);
+    const bas = Math.max(0, hauteur - rect.bottom - 12);
+    const necessaire = panneauMenu.scrollHeight + 2;
+    const versHaut = necessaire > bas && haut > bas;
+    menuExploration.classList.toggle("vers-haut", versHaut);
+    panneauMenu.style.setProperty("--menu-espace", `${Math.max(0, versHaut ? haut : bas)}px`);
+  }
+  menuExploration.addEventListener("toggle", positionnerMenu);
+  window.addEventListener("resize", positionnerMenu);
+  window.addEventListener("scroll", positionnerMenu, { passive: true });
+
+  
+  document.addEventListener("click", (evenement) => {
+    if (
+      menuExploration.open &&
+      !menuExploration.contains(evenement.target)
+    ) {
+      menuExploration.open = false;
+    }
+  });
+
+  document.addEventListener("keydown", (evenement) => {
+    if (evenement.key === "Escape") {
+      menuExploration.open = false;
+    }
+  });
+
+  </script>
+
+</body>
+</html>
