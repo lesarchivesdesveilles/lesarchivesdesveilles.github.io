@@ -771,6 +771,16 @@
       }
 
       document.title = titreSEO;
+
+      // GoatCounter : une entrée par archive, sans paramètres de navigation.
+      window.goatcounter = window.goatcounter || {};
+      window.goatcounter.path = () => `/archive.html?archive=${encodeURIComponent(numero)}`;
+      window.goatcounter.title = () => `Archive n° ${numero} — ${titreArchive}`;
+      const scriptStatistiques = document.createElement("script");
+      scriptStatistiques.dataset.goatcounter = "https://lesarchivesdesveilles.goatcounter.com/count";
+      scriptStatistiques.async = true;
+      scriptStatistiques.src = "https://gc.zgo.at/count.js";
+      document.head.appendChild(scriptStatistiques);
       definirMeta("name", "description", descriptionSEO);
       definirMeta("property", "og:title", titreSEO);
       definirMeta("property", "og:description", descriptionSEO);
