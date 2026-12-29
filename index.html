@@ -830,71 +830,129 @@ function afficherPage() {
   }
   
   
-function afficherPagination(nombrePages) {
-  pagination.replaceChildren();
 
-  if (nombrePages <= 1) return;
-
-  function ajouterBouton(texte, page, actif = false, desactive = false, description = "") {
-    const bouton = document.createElement("button");
-    bouton.type = "button";
-    bouton.textContent = texte;
-    bouton.disabled = desactive;
-
-    if (description) {
-      bouton.setAttribute("aria-label", description);
-      bouton.title = description;
+  function afficherPagination(nombrePages) {
+    pagination.replaceChildren();
+  
+    if (nombrePages <= 1) return;
+  
+    function ajouterBouton(
+      texte,
+      page,
+      actif = false,
+      desactive = false,
+      description = "",
+      desktop = false
+    ) {
+      const bouton = document.createElement("button");
+  
+      bouton.type = "button";
+      bouton.textContent = texte;
+      bouton.disabled = desactive;
+  
+      if (desktop) {
+        bouton.classList.add("pagination-desktop");
+      }
+  
+      if (description) {
+        bouton.setAttribute("aria-label", description);
+        bouton.title = description;
+      }
+  
+      if (actif) {
+        bouton.classList.add("actif");
+        bouton.setAttribute("aria-current", "page");
+      }
+  
+      bouton.addEventListener("click", () => {
+        changerPage(page);
+      });
+  
+      pagination.appendChild(bouton);
     }
-
-    if (actif) {
-      bouton.classList.add("actif");
-      bouton.setAttribute("aria-current", "page");
+  
+    function ajouterPoints() {
+      const points = document.createElement("span");
+      points.className = "points";
+      points.textContent = "…";
+      points.setAttribute("aria-hidden", "true");
+      pagination.appendChild(points);
     }
-
-    bouton.addEventListener("click", () => {
-      changerPage(page);
-    });
-
-    pagination.appendChild(bouton);
-  }
-
-  function ajouterPoints() {
-    const points = document.createElement("span");
-    points.className = "points";
-    points.textContent = "…";
-    points.setAttribute("aria-hidden", "true");
-    pagination.appendChild(points);
-  }
-
-  ajouterBouton("«", 1, false, pageActuelle === 1, "Première page");
-  ajouterBouton("‹", pageActuelle - 1, false, pageActuelle === 1, "Page précédente");
-
-    // Première, dernière et pages proches de la page actuelle
+  
+    // Première page et page précédente
+    ajouterBouton(
+      "«", 1, false,
+      pageActuelle === 1,
+      "Première page"
+    );
+  
+    ajouterBouton(
+      "‹", pageActuelle - 1, false,
+      pageActuelle === 1,
+      "Page précédente"
+    );
+  
+    // Numéros de pages sur ordinateur
     const pages = new Set([1, nombrePages]);
   
     for (let p = pageActuelle - 1; p <= pageActuelle + 1; p++) {
-      if (p >= 1 && p <= nombrePages) pages.add(p);
+      if (p >= 1 && p <= nombrePages) {
+        pages.add(p);
+      }
     }
   
     const pagesTriees = [...pages].sort((a, b) => a - b);
     let precedente = 0;
   
     for (const page of pagesTriees) {
+  
       if (precedente && page - precedente === 2) {
-        ajouterBouton(String(precedente + 1), precedente + 1);
+        ajouterBouton(
+          String(precedente + 1),
+          precedente + 1,
+          false, false, "", true
+        );
       } else if (precedente && page - precedente > 2) {
         ajouterPoints();
       }
   
-      ajouterBouton(String(page), page, page === pageActuelle);
+      ajouterBouton(
+        String(page),
+        page,
+        page === pageActuelle,
+        false,
+        `Page ${page}`,
+        true
+      );
+  
       precedente = page;
     }
   
-    ajouterBouton("›", pageActuelle + 1, false,
-      pageActuelle === nombrePages, "Page suivante");
+    // Indicateur compact sur mobile
+    const indicateur = document.createElement("span");
   
-    ajouterBouton("»", nombrePages, false,
-      pageActuelle === nombrePages, "Dernière page");
+    indicateur.className = "pagination-mobile";
+    indicateur.textContent = `${pageActuelle} / ${nombrePages}`;
+    indicateur.setAttribute(
+      "aria-label",
+      `Page ${pageActuelle} sur ${nombrePages}`
+    );
+    indicateur.setAttribute("aria-current", "page");
+  
+    pagination.appendChild(indicateur);
+  
+    // Page suivante et dernière page
+    ajouterBouton(
+      "›", pageActuelle + 1, false,
+      pageActuelle === nombrePages,
+      "Page suivante"
+    );
+  
+    ajouterBouton(
+      "»", nombrePages, false,
+      pageActuelle === nombrePages,
+      "Dernière page"
+    );
   }
 
   recherche.addEventListener("input", () => {
