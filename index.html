@@ -482,6 +482,46 @@
       max-width: calc(100vw - 40px);
     }
     .menu-exploration.vers-haut nav { top: auto; bottom: 100%; }
+
+    /* Pagination compacte sur mobile */
+
+    nav.pagination .pagination-mobile {
+      display: none;
+    }
+    
+    @media (max-width: 600px) {
+    
+      nav.pagination {
+        flex-wrap: nowrap;
+        gap: 5px;
+      }
+    
+      nav.pagination .pagination-desktop,
+      nav.pagination .points {
+        display: none;
+      }
+    
+      nav.pagination button {
+        min-width: 36px;
+        min-height: 42px;
+        padding: 8px;
+        flex-shrink: 0;
+      }
+    
+      nav.pagination .pagination-mobile {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 8px 12px;
+        background: var(--carte);
+        color: var(--or);
+        border: 1px solid #70533e;
+        border-radius: 8px;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+    }
   </style>
 </head>
 
